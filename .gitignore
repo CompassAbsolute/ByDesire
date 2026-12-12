@@ -1,0 +1,9 @@
+node_modules/
+.next/
+.env*
+!.env.example
+.tmp/
+
+
+# reference screen recording (large, not site code)
+*.mp4

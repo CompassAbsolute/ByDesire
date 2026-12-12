@@ -1,0 +1,244 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-primary: #131312;
+  --bg-secondary: #1B1A18;
+  --bg-card: #1C1C1A;
+  --border-card: #2A2A27;
+  --border-subtle: #282825;
+  --gold: #D8B776;
+  --gold-hover: #C7A563;
+  --text-heading: #F5F5F3;
+  --text-body: #9E9D99;
+  --text-eyebrow: #8C8B85;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 64px;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-body);
+  font-family: var(--font-sans), sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@layer components {
+  /* Strict 1120px container per specification */
+  .site-container {
+    width: 100%;
+    max-width: 1120px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+
+  /* Section vertical padding */
+  .section-spacing {
+    padding-top: 88px;
+    padding-bottom: 88px;
+  }
+
+  @media (max-width: 600px) {
+    .section-spacing {
+      padding-top: 60px;
+      padding-bottom: 60px;
+    }
+  }
+
+  /* Typography */
+  .font-editorial {
+    font-family: var(--font-serif), Georgia, serif;
+    font-weight: 400;
+    color: var(--text-heading);
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  .eyebrow-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--text-eyebrow);
+    font-weight: 500;
+  }
+
+  /* Strict 2px border radius buttons per reference image */
+  .btn-gold-rect {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background-color: var(--gold);
+    color: #131312;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    padding: 10px 22px;
+    border-radius: 2px;
+    border: 1px solid var(--gold);
+    transition: background-color 150ms ease, border-color 150ms ease;
+  }
+
+  .btn-gold-rect:hover {
+    background-color: var(--gold-hover);
+    border-color: var(--gold-hover);
+  }
+
+  .btn-outline-rect {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background-color: transparent;
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    padding: 10px 22px;
+    border-radius: 2px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    transition: background-color 150ms ease, border-color 150ms ease;
+  }
+
+  .btn-outline-rect:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.6);
+  }
+
+  /* Strict 2px rectangular card */
+  .ref-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-card);
+    border-radius: 2px;
+  }
+
+  /* Strict 2px rectangular input */
+  .ref-input {
+    width: 100%;
+    background-color: var(--bg-card);
+    border: 1px solid #2E2D2A;
+    border-radius: 2px;
+    color: var(--text-heading);
+    font-size: 13px;
+    padding: 10px 14px;
+    outline: none;
+    transition: border-color 150ms ease;
+  }
+
+  .ref-input:focus {
+    border-color: var(--gold);
+  }
+
+  /* iOS zooms the page when a focused field is under 16px */
+  @media (pointer: coarse) {
+    .ref-input { font-size: 16px; }
+  }
+}
+
+
+/* Browser surfaces in the palette */
+html {
+  scrollbar-color: #3a3833 #131312;
+  caret-color: var(--gold);
+}
+:focus-visible {
+  outline: 1px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* Enter animation used by the mobile menu, FAQ answers and form confirmation
+   (tailwindcss-animate is not installed, so these classes were no-ops) */
+@keyframes dc-enter {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: none; }
+}
+.animate-in {
+  animation: dc-enter 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-in { animation: none; }
+}
+
+/* Hero before/after (BeforeAfter.jsx). --pos 0-100 = share of the after shown, --hold 0-1 = countdown */
+.ba-after {
+  clip-path: inset(0 calc(100% - var(--pos) * 1%) 0 0);
+}
+.ba-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--pos) * 1%);
+  width: 1px;
+  background: var(--gold);
+  pointer-events: none;
+  opacity: 0;
+}
+.ba[data-phase='wipe'] .ba-line,
+.ba[data-phase='done'] .ba-line { opacity: 1; }
+.ba-knob {
+  position: absolute;
+  top: 62%;
+  /* stays on screen when the after fills the frame */
+  left: clamp(28px, calc(var(--pos) * 1%), calc(100% - 28px));
+  translate: -50% -50%;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  background: rgba(19, 19, 18, 0.72);
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 300ms ease, background-color 150ms ease;
+}
+.ba[data-phase='done'] .ba-knob { opacity: 1; }
+.ba-hold {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  width: 100%;
+  background: var(--gold);
+  transform-origin: left;
+  transform: scaleX(var(--hold));
+  pointer-events: none;
+  transition: opacity 400ms ease;
+}
+.ba:not([data-phase='before']) .ba-hold { opacity: 0; }
+.ba-range {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+.ba-range:disabled { cursor: default; }
+.ba-range:focus-visible + .ba-tag { outline: 1px solid var(--gold); outline-offset: 3px; }
+.ba:has(.ba-range:focus-visible) .ba-knob,
+.ba:has(.ba-range:hover:not(:disabled)) .ba-knob { background: rgba(19, 19, 18, 0.9); }
+.ba-tag {
+  position: absolute;
+  right: 24px;
+  bottom: 28px;
+  padding: 4px 10px;
+  border-radius: 2px;
+  background: rgba(19, 19, 18, 0.72);
+  color: var(--gold);
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  pointer-events: none;
+}
