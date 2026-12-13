@@ -1,4 +1,5 @@
 import { requireAdmin } from '@/lib/adminAccess';
+import { daysWaiting, waitingLabel } from '@/lib/emails';
 import { LEAD_STATUSES } from '@/lib/leads';
 import { supabase } from '@/lib/supabase';
 import LeadForm from './LeadForm';
@@ -55,11 +56,14 @@ export default async function LeadsPage({ searchParams }) {
         {leads.map((lead) => (
           <li key={lead.id} className="border-b border-[#282824]">
             <details>
-              <summary className="cursor-pointer py-4 grid gap-x-6 gap-y-1 sm:grid-cols-[1.2fr_1.4fr_auto_90px] hover:text-[#F5F5F3]">
+              <summary className="cursor-pointer py-4 grid gap-x-6 gap-y-1 sm:grid-cols-[1.2fr_1.4fr_auto_150px] hover:text-[#F5F5F3]">
                 <span className="text-[#F5F5F3] font-medium break-words min-w-0">{lead.name}</span>
                 <span className="break-words min-w-0">{lead.preferred_service}</span>
                 <time dateTime={lead.created_at}>{when.format(new Date(lead.created_at))}</time>
-                <span className={lead.status === 'new' ? 'text-[#D8B776]' : ''}>{LEAD_STATUSES[lead.status]}</span>
+                <span className={lead.status === 'new' ? 'text-[#D8B776]' : ''}>
+                  {LEAD_STATUSES[lead.status]}
+                  {lead.status === 'new' && daysWaiting(lead) > 0 && `, ${waitingLabel(daysWaiting(lead))}`}
+                </span>
               </summary>
               <div className="pb-8 grid gap-8 lg:grid-cols-2">
                 <dl className="space-y-3 break-words min-w-0">
@@ -70,7 +74,7 @@ export default async function LeadsPage({ searchParams }) {
                   {lead.location && <Detail label="Property location">{lead.location}</Detail>}
                   <Detail label="Message">{lead.message}</Detail>
                 </dl>
-                <LeadForm id={lead.id} status={lead.status} notes={lead.notes} />
+                <LeadForm id={lead.id} name={lead.name} status={lead.status} notes={lead.notes} />
               </div>
             </details>
           </li>

@@ -30,9 +30,15 @@ The secret key gives full access to the database. Never commit it or prefix it w
 
 ## Admin
 
-Set `ADMIN_PASSWORD` (at least 12 characters), then open `http://admin.localhost:3000` on the same computer and sign in. Enquiries appear there; the site does not email them.
+Set `ADMIN_PASSWORD` (at least 12 characters), then open `http://admin.localhost:3000` on the same computer and sign in. Enquiries appear there.
 
 In production, also set `ADMIN_HOST` and `ADMIN_ALLOWED_IPS`; with no allowed addresses, nobody can open the admin. See [`.env.example`](.env.example) for the rules.
+
+## Emails
+
+New enquiry alerts, visitor confirmations and follow-up reminders are sent with [Resend](https://resend.com). Set `RESEND_API_KEY`, `EMAIL_FROM` and `LEADS_EMAIL`; without them enquiries are still saved, but no email is sent.
+
+Reminders run daily from the schedule in `vercel.json`, so they need Vercel and `CRON_SECRET`.
 
 ## Commands
 

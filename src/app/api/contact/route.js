@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { emailNewLead } from '@/lib/mailer';
 import { supabase } from '@/lib/supabase';
 
 // In-memory rate limiting store: Map of IP -> array of timestamps (ms)
@@ -21,6 +22,9 @@ setInterval(() => {
     }
   }
 }, 5 * 60 * 1000);
+
+// Same characters the browser's email field accepts, so the address is safe to send to
+const EMAIL = /^[\w.!#$%&'*+/=?^`{|}~-]+@[a-z0-9-]+(\.[a-z0-9-]+)+$/i;
 
 const bad = (error) => NextResponse.json({ error }, { status: 400 });
 const optionalString = (v, max) => v === undefined || v === '' || (typeof v === 'string' && v.length <= max);
@@ -58,7 +62,7 @@ export async function POST(request) {
   if (typeof name !== 'string' || name.trim().length < 2 || name.length > 120) {
     return bad('Please provide a valid name (2–120 characters).');
   }
-  if (typeof email !== 'string' || email.length > 120 || !/^\S+@\S+\.\S+$/.test(email.trim())) {
+  if (typeof email !== 'string' || email.length > 120 || !EMAIL.test(email.trim())) {
     return bad('Please provide a valid email address.');
   }
   if (typeof preferredService !== 'string' || preferredService.trim() === '' || preferredService.length > 80) {
@@ -84,19 +88,16 @@ export async function POST(request) {
   if (company) return ok;
 
   // 5. Save the lead. If that fails, say so instead of pretending it arrived.
+  const lead = {
+    name: name.trim(),
+    email: email.trim().toLowerCase(),
+    phone: phone?.trim() || '',
+    preferred_service: preferredService.trim(),
+    location: location?.trim() || '',
+    message: message.trim(),
+  };
   try {
-    await supabase('/rest/v1/leads', {
-      method: 'POST',
-      headers: { Prefer: 'return=minimal' },
-      body: JSON.stringify({
-        name: name.trim(),
-        email: email.trim(),
-        phone: phone?.trim() || '',
-        preferred_service: preferredService.trim(),
-        location: location?.trim() || '',
-        message: message.trim(),
-      }),
-    });
+    await supabase('/rest/v1/leads', { method: 'POST', headers: { Prefer: 'return=minimal' }, body: JSON.stringify(lead) });
   } catch (err) {
     console.error('Consultation request not saved:', err);
     return NextResponse.json(
@@ -105,5 +106,6 @@ export async function POST(request) {
     );
   }
 
+  await emailNewLead(lead);
   return ok;
 }
