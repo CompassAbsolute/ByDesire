@@ -4,9 +4,8 @@ Website for an interior design and property care studio in Barbados. Images are 
 
 - Home page with services, portfolio, about, reviews and FAQ
 - Four-step enquiry form at `/get-started`
-- Private admin for reading enquiries and editing the site's text and photos
 
-Built with Next.js 14, React 18, Tailwind CSS and Supabase.
+Built with Next.js 14, React 18 and Tailwind CSS.
 
 ## Run locally
 
@@ -17,22 +16,7 @@ npm install
 npm run dev
 ```
 
-The site opens at `http://localhost:3000`. It runs without any setup, using the built-in text, but **enquiries are not saved until Supabase is connected**.
-
-## Connect Supabase
-
-1. Create a Supabase project.
-2. Run [`supabase/schema.sql`](supabase/schema.sql) in its SQL editor.
-3. Copy `.env.example` to `.env.local` and fill in `SUPABASE_URL` and `SUPABASE_SECRET_KEY`.
-4. Restart the dev server.
-
-The secret key gives full access to the database. Never commit it or prefix it with `NEXT_PUBLIC_`.
-
-## Admin
-
-Set `ADMIN_PASSWORD` (at least 12 characters), then open `http://admin.localhost:3000` on the same computer and sign in. Enquiries appear there.
-
-In production, also set `ADMIN_HOST` and `ADMIN_ALLOWED_IPS`; with no allowed addresses, nobody can open the admin. See [`.env.example`](.env.example) for the rules.
+The site opens at `http://localhost:3000`. It runs without any setup, using the built-in text.
 
 ## Emails
 
