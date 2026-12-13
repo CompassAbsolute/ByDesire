@@ -30,9 +30,9 @@ The secret key gives full access to the database. Never commit it or prefix it w
 
 ## Admin
 
-In development, open `http://admin.localhost:3000` on the same computer. Enquiries appear there; the site does not email them.
+Set `ADMIN_PASSWORD` (at least 12 characters), then open `http://admin.localhost:3000` on the same computer and sign in. Enquiries appear there; the site does not email them.
 
-In production, set `ADMIN_HOST` and `ADMIN_ALLOWED_IPS`. With no allowed addresses, nobody can open the admin. See [`.env.example`](.env.example).
+In production, also set `ADMIN_HOST` and `ADMIN_ALLOWED_IPS`; with no allowed addresses, nobody can open the admin. See [`.env.example`](.env.example) for the rules.
 
 ## Commands
 

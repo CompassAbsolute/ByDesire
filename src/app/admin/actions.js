@@ -1,17 +1,18 @@
 'use server';
 
 import { revalidatePath, revalidateTag } from 'next/cache';
-import { requireAdmin } from '@/lib/adminAccess';
+import { adminSignedIn } from '@/lib/adminAccess';
 import { cleanSection } from '@/lib/content';
 import { LEAD_STATUSES } from '@/lib/leads';
 import { CONTENT_TAG, uploadsUrl } from '@/lib/siteContent';
 import { supabase } from '@/lib/supabase';
 
 const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
+const SIGNED_OUT = { error: 'You’re signed out. Sign in again in another tab, then come back and retry.' };
 const MAX_PHOTO_BYTES = 4 * 1024 * 1024;
 
 export async function saveLead(_previous, form) {
-  requireAdmin();
+  if (!adminSignedIn()) return SIGNED_OUT;
   const id = String(form.get('id'));
   const status = String(form.get('status'));
   const notes = String(form.get('notes') ?? '').trim();
@@ -33,7 +34,7 @@ export async function saveLead(_previous, form) {
 }
 
 export async function saveSection(section, input) {
-  requireAdmin();
+  if (!adminSignedIn()) return SIGNED_OUT;
   let value;
   try {
     value = cleanSection(section, input, uploadsUrl());
@@ -56,7 +57,7 @@ export async function saveSection(section, input) {
 }
 
 export async function uploadPhoto(form) {
-  requireAdmin();
+  if (!adminSignedIn()) return SIGNED_OUT;
   const file = form.get('photo');
   if (!file || typeof file === 'string') return { error: 'Choose a photo.' };
   const bytes = Buffer.from(await file.arrayBuffer());
