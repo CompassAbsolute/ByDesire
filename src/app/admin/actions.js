@@ -29,8 +29,19 @@ export async function saveLead(_previous, form) {
     console.error('Lead not saved:', err);
     return { error: 'Not saved. Please try again.' };
   }
-  revalidatePath('/admin');
   return { saved: true };
+}
+
+export async function deleteLead(id) {
+  if (!adminSignedIn()) return SIGNED_OUT;
+  if (!UUID.test(id)) return { error: 'This enquiry could not be deleted.' };
+  try {
+    await supabase(`/rest/v1/leads?id=eq.${id}`, { method: 'DELETE', headers: { Prefer: 'return=minimal' } });
+  } catch (err) {
+    console.error('Lead not deleted:', err);
+    return { error: 'Not deleted. Please try again.' };
+  }
+  return {};
 }
 
 export async function saveSection(section, input) {
