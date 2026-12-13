@@ -12,12 +12,12 @@ import { getContent } from '@/lib/siteContent';
 export default async function HomePage() {
   const content = await getContent();
   return (
-    <div className="min-h-screen bg-[#131312] text-[#9E9D99] flex flex-col selection:bg-[#D8B776]/30">
+    <div className="min-h-screen bg-[var(--page)] text-[var(--muted)] flex flex-col selection:bg-[#D8B776]/30">
       <Navbar />
       <main className="flex-1">
         <HeroSection content={content.hero} />
         <ServicesBento content={content.services} />
-        <CuratedSpaces content={content.portfolio} />
+        <CuratedSpaces content={content.portfolio} moreHref="/portfolio" />
         <EditorialHighlight content={content.barbados} />
         <ReviewsSection content={content.reviews} />
         <FounderAndFaq about={content.about} faq={content.faq} />

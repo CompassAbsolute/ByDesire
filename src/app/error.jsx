@@ -11,8 +11,8 @@ export default function ErrorBoundary({ error, reset }) {
   }, [error]);
 
   return (
-    <div className="min-h-screen bg-[#131312] text-[#9E9D99] flex flex-col justify-between selection:bg-[#D8B776]/30">
-      <header className="border-b border-[#242421] bg-[#131312]">
+    <div className="min-h-screen bg-[var(--page)] text-[var(--muted)] flex flex-col justify-between selection:bg-[#D8B776]/30">
+      <header className="border-b border-[var(--line)] bg-[var(--page)]">
         <div className="site-container h-16 flex items-center justify-between">
           <Link href="/" aria-label="Desire Collective Barbados home">
             <BrandLogo />
@@ -22,15 +22,15 @@ export default function ErrorBoundary({ error, reset }) {
 
       <main className="flex-1 flex items-center justify-center py-20 px-6">
         <div className="max-w-xl w-full text-center">
-          <p className="text-[11px] uppercase tracking-[0.25em] text-[#D8B776] font-medium mb-4">
+          <p className="text-[11px] uppercase tracking-[0.25em] text-[var(--accent-ink)] font-medium mb-4">
             APPLICATION NOTICE &bull; SYSTEM RECOVERY
           </p>
 
-          <h1 className="font-editorial text-[36px] sm:text-[42px] text-[#F5F5F3] leading-[1.15] mb-5">
+          <h1 className="font-editorial text-[36px] sm:text-[42px] text-[var(--ink)] leading-[1.15] mb-5">
             Something interrupted this view.
           </h1>
 
-          <p className="text-[#9E9D99] text-[14px] leading-relaxed max-w-md mx-auto mb-8">
+          <p className="text-[var(--muted)] text-[14px] leading-relaxed max-w-md mx-auto mb-8">
             An unexpected error occurred while rendering the page. You can attempt to refresh this section or return safely to the home sanctuary.
           </p>
 
@@ -49,7 +49,7 @@ export default function ErrorBoundary({ error, reset }) {
         </div>
       </main>
 
-      <footer className="border-t border-[#242421] py-6 text-center text-[11px] text-[#777775]">
+      <footer className="border-t border-[var(--line)] py-6 text-center text-[11px] text-[var(--muted)]">
         <p>&copy; {new Date().getFullYear()} Barbados Luxury Living &bull; Desire Collective Barbados</p>
       </footer>
     </div>

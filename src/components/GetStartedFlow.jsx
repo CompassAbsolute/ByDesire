@@ -80,10 +80,10 @@ export default function GetStartedFlow({ services, thanksTitle, thanksText }) {
   if (sent) {
     return (
       <div role="status" className="animate-in">
-        <h1 ref={heading} tabIndex={-1} className="font-editorial text-[34px] sm:text-[44px] text-[#F5F5F3] mb-4 outline-none">
+        <h1 ref={heading} tabIndex={-1} className="font-editorial text-[34px] sm:text-[44px] text-[var(--ink)] mb-4 outline-none">
           {thanksTitle}
         </h1>
-        <p className="text-[#A0A09C] text-[14px] leading-relaxed max-w-md mb-8">{thanksText}</p>
+        <p className="text-[var(--muted)] text-[14px] leading-relaxed max-w-md mb-8">{thanksText}</p>
         <a href="/" className="btn-outline-rect">Back to the site</a>
       </div>
     );
@@ -95,7 +95,7 @@ export default function GetStartedFlow({ services, thanksTitle, thanksText }) {
       {options.map((option) => (
         <label
           key={option}
-          className="flex items-center gap-3 min-h-[56px] px-4 py-3 rounded-[2px] border border-[#2E2D2A] bg-[#161615] text-[14px] text-[#F5F5F3] cursor-pointer transition-colors hover:border-[#57544A] has-[:checked]:border-[#D8B776] has-[:checked]:bg-[#1F1C15]"
+          className="flex items-center gap-3 min-h-[56px] px-4 py-3 rounded-[2px] border border-[var(--line)] bg-[var(--card)] text-[14px] text-[var(--ink)] cursor-pointer transition-colors hover:border-[var(--line-strong)] has-[:checked]:border-[#D8B776] has-[:checked]:bg-[var(--tint)]"
         >
           <input type="radio" name={name} value={option} required checked={data[name] === option} onChange={change} className="accent-[#D8B776] [color-scheme:dark] shrink-0" />
           {option}
@@ -108,7 +108,7 @@ export default function GetStartedFlow({ services, thanksTitle, thanksText }) {
     const Tag = props.rows ? 'textarea' : 'input';
     return (
       <div>
-        <label htmlFor={name} className="block text-[12px] text-[#CCCCCC] mb-1.5 font-medium">{label}</label>
+        <label htmlFor={name} className="block text-[12px] text-[var(--ink-2)] mb-1.5 font-medium">{label}</label>
         <Tag id={name} name={name} value={data[name]} onChange={change} className={`ref-input ${props.rows ? 'resize-y' : 'h-11'}`} {...props} />
       </div>
     );
@@ -116,15 +116,15 @@ export default function GetStartedFlow({ services, thanksTitle, thanksText }) {
 
   return (
     <form onSubmit={submit}>
-      <p className="text-[12px] text-[#8C8B85] mb-3">Step {step + 1} of {TITLES.length}</p>
+      <p className="text-[12px] text-[var(--muted)] mb-3">Step {step + 1} of {TITLES.length}</p>
       <div aria-hidden="true" className="grid grid-cols-4 gap-1.5 mb-9">
         {TITLES.map((title, i) => (
-          <span key={title} className={`h-[2px] transition-colors duration-300 ${i <= step ? 'bg-[#D8B776]' : 'bg-[#2E2D2A]'}`} />
+          <span key={title} className={`h-[2px] transition-colors duration-300 ${i <= step ? 'bg-[#D8B776]' : 'bg-[var(--line)]'}`} />
         ))}
       </div>
 
       <div key={step} className="animate-in">
-        <h1 ref={heading} tabIndex={-1} className="font-editorial text-[30px] sm:text-[40px] text-[#F5F5F3] mb-7 outline-none">
+        <h1 ref={heading} tabIndex={-1} className="font-editorial text-[30px] sm:text-[40px] text-[var(--ink)] mb-7 outline-none">
           {TITLES[step]}
         </h1>
 
@@ -135,7 +135,7 @@ export default function GetStartedFlow({ services, thanksTitle, thanksText }) {
             {field('location', 'Where is the property? (optional)', { maxLength: 150 })}
             {field('message', 'What would you like done?', { rows: 6, required: true, minLength: 5, maxLength: 2900 })}
             <div>
-              <label htmlFor="budget" className="block text-[12px] text-[#CCCCCC] mb-1.5 font-medium">Rough budget</label>
+              <label htmlFor="budget" className="block text-[12px] text-[var(--ink-2)] mb-1.5 font-medium">Rough budget</label>
               <select id="budget" name="budget" required value={data.budget} onChange={change} className="ref-input h-11 [color-scheme:dark]">
                 <option value="" disabled>Select a range</option>
                 {BUDGETS.map((b) => (
@@ -147,7 +147,7 @@ export default function GetStartedFlow({ services, thanksTitle, thanksText }) {
         )}
         {step === 3 && (
           <div className="space-y-4">
-            <p className="text-[13px] text-[#A0A09C] border-l border-[#D8B776] pl-3">
+            <p className="text-[13px] text-[var(--muted)] border-l border-[#D8B776] pl-3">
               {[data.preferredService, data.timeline, data.budget, data.location].filter(Boolean).join(' · ')}
             </p>
             {field('name', 'Name', { required: true, minLength: 2, maxLength: 120, autoComplete: 'name' })}
@@ -157,7 +157,7 @@ export default function GetStartedFlow({ services, thanksTitle, thanksText }) {
             <div aria-hidden="true" className="absolute -left-[9999px] w-px h-px overflow-hidden">
               <input name="company" tabIndex={-1} autoComplete="off" value={data.company} onChange={change} />
             </div>
-            <p className="text-[12px] text-[#8C8B85]">Your details are used to respond to your enquiry and are strictly confidential.</p>
+            <p className="text-[12px] text-[var(--muted)]">Your details are used to respond to your enquiry and are strictly confidential.</p>
           </div>
         )}
       </div>

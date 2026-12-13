@@ -5,34 +5,34 @@ const LINK_GROUPS = [
   {
     title: 'Explore',
     links: [
-      { href: '#top', label: 'Home' },
-      { href: '#portfolio', label: 'Portfolio' },
-      { href: '#barbados', label: 'Barbados' },
+      { href: '/#top', label: 'Home' },
+      { href: '/#portfolio', label: 'Portfolio' },
+      { href: '/#barbados', label: 'Barbados' },
     ],
   },
   {
     title: 'Studio',
     links: [
-      { href: '#services', label: 'Services' },
-      { href: '#about', label: 'About' },
-      { href: '#reviews', label: 'Reviews' },
+      { href: '/#services', label: 'Services' },
+      { href: '/#about', label: 'About' },
+      { href: '/#reviews', label: 'Reviews' },
     ],
   },
   {
     title: 'Support',
     links: [
-      { href: '#faq', label: 'FAQ' },
-      { href: '#contact', label: 'Contact' },
+      { href: '/#faq', label: 'FAQ' },
+      { href: '/#contact', label: 'Contact' },
     ],
   },
 ];
 
-// Coast photo as the whole footer: land on the left (at the foot on phones), everything readable over the water.
-// Both crops are cut from editorial-beach.jpg. Add email, phone and social links here once supplied.
+// One photo fills the screen at the end of the page, shaded so the text stays readable.
+// Default crops: unsplash.com photo 1641678422313-efdcc0416b36 (Unsplash License). Add email, phone and social links here once supplied.
 // Text and photos come from the admin (src/lib/content.js).
 export default function Footer({ content }) {
   return (
-    <footer className="relative overflow-hidden bg-[#06303F] text-[#F5F5F3]">
+    <footer data-theme="dark" className="relative overflow-hidden min-h-[100svh] flex flex-col bg-black text-[var(--ink)]">
       <picture>
         <source media="(max-width: 599px)" srcSet={content.imageMobile} />
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -40,32 +40,32 @@ export default function Footer({ content }) {
           src={content.image}
           alt=""
           loading="lazy"
-          className="absolute inset-0 h-full w-full object-cover object-bottom md:object-[60%_50%]"
+          className="absolute inset-0 h-full w-full object-cover"
         />
       </picture>
 
-      {/* Deepens the water behind the text */}
+      {/* Darkens the side the text sits on */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-[linear-gradient(180deg,rgba(4,28,38,0.6)_66%,rgba(4,28,38,0)_84%)] md:bg-[linear-gradient(90deg,rgba(4,28,38,0)_22%,rgba(4,28,38,0.6)_48%)]"
+        className="absolute inset-0 bg-black/70 md:bg-transparent md:bg-[linear-gradient(90deg,rgba(0,0,0,0.3)_20%,rgba(0,0,0,0.82)_52%)]"
       />
 
-      <div className="site-container relative">
-        <div className="md:ml-[40%] lg:ml-[44%] md:min-h-[560px] flex flex-col pt-14 pb-[260px] md:pb-10">
-          <a href="#top" className="flex flex-col gap-5 self-start group">
+      <div className="site-container relative flex-1 flex flex-col">
+        <div className="md:ml-[40%] lg:ml-[44%] flex-1 flex flex-col pt-24 md:pt-28 pb-10">
+          <a href="/#top" className="flex flex-col gap-5 self-start group">
             <span className="relative self-start">
               <BrandLogo size={122} />
               {/* Sits where it does in the logo: under "desire", right of the y's tail */}
-              <span className="absolute left-[29%] right-0 top-[88%] flex justify-between text-[10px] leading-none uppercase tracking-[0.1em] text-[#D8B776]">
+              <span className="absolute left-[29%] right-0 top-[88%] flex justify-between text-[10px] leading-none uppercase tracking-[0.1em] text-[var(--accent-ink)]">
                 <span>Design</span><span aria-hidden="true">&bull;</span><span>Manage</span><span aria-hidden="true">&bull;</span><span>Maintain</span>
               </span>
             </span>
-            <span className="font-editorial text-[20px] sm:text-[22px] group-hover:text-[#D8B776] transition-colors">{content.title}</span>
+            <span className="font-editorial text-[20px] sm:text-[22px] group-hover:text-[var(--accent-ink)] transition-colors">{content.title}</span>
           </a>
 
           <a
             href="/get-started"
-            className="group mt-10 inline-flex items-center gap-6 self-start border-b border-[#F5F5F3]/50 pb-2 text-[16px] sm:text-[18px] hover:text-[#D8B776] hover:border-[#D8B776] transition-colors"
+            className="group mt-10 inline-flex items-center gap-6 self-start border-b border-[#F5F5F3]/50 pb-2 text-[16px] sm:text-[18px] hover:text-[var(--accent-ink)] hover:border-[#D8B776] transition-colors"
           >
             {content.cta}
             <ArrowUpRight
@@ -83,7 +83,7 @@ export default function Footer({ content }) {
                 <ul>
                   {group.links.map((link) => (
                     <li key={link.label}>
-                      <a href={link.href} className="inline-block py-1.5 text-[#D9E2E3] hover:text-[#D8B776] transition-colors">
+                      <a href={link.href} className="inline-block py-1.5 text-[var(--ink-2)] hover:text-[var(--accent-ink)] transition-colors">
                         {link.label}
                       </a>
                     </li>
@@ -93,8 +93,8 @@ export default function Footer({ content }) {
             ))}
           </nav>
 
-          <div className="mt-12 md:mt-auto md:pt-12 max-w-md text-[12px] leading-relaxed text-[#D9E2E3]">
-            <p className="text-[14px] text-[#F5F5F3] mb-4">{content.tagline}</p>
+          <div className="mt-auto pt-12 max-w-md text-[12px] leading-relaxed text-[var(--ink-2)]">
+            <p className="text-[14px] text-[var(--ink)] mb-4">{content.tagline}</p>
             <p className="mb-2">{content.privacy}</p>
             <p>{content.copyright}</p>
           </div>

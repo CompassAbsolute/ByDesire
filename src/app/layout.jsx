@@ -1,14 +1,8 @@
-import { Playfair_Display, Inter } from 'next/font/google';
+import { Inter_Tight } from 'next/font/google';
 import './globals.css';
 
-const serif = Playfair_Display({
-  subsets: ['latin'],
-  variable: '--font-serif',
-  display: 'swap',
-  weight: ['400', '500', '600', '700'],
-});
-
-const sans = Inter({
+// One family for headings and body; globals.css points --font-serif at it
+const sans = Inter_Tight({
   subsets: ['latin'],
   variable: '--font-sans',
   display: 'swap',
@@ -40,15 +34,19 @@ export const metadata = {
 };
 
 export const viewport = {
-  themeColor: '#131312',
+  themeColor: '#000000',
   width: 'device-width',
   initialScale: 1,
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${serif.variable} ${sans.variable}`}>
-      <body className="bg-[#131312] text-[#9E9D99] antialiased selection:bg-[#D8B776]/30">
+    <html lang="en" className={`${sans.variable}`} suppressHydrationWarning>
+      <head>
+        {/* Applies a saved light choice before first paint */}
+        <script dangerouslySetInnerHTML={{ __html: "try{if(localStorage.theme==='light')document.documentElement.dataset.theme='light'}catch(e){}" }} />
+      </head>
+      <body className="bg-[var(--page)] text-[var(--muted)] antialiased selection:bg-[#D8B776]/30">
         {children}
       </body>
     </html>

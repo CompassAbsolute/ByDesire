@@ -10,10 +10,10 @@ export const metadata = {
 export default async function GetStartedPage() {
   const { contact, services } = await getContent();
   return (
-    <div className="min-h-screen bg-[#131312] text-[#9E9D99] selection:bg-[#D8B776]/30">
+    <div className="min-h-screen bg-[var(--page)] text-[var(--muted)] selection:bg-[#D8B776]/30">
       <header className="site-container flex items-center justify-between h-16">
         <a href="/" aria-label="Desire Collective home" className="py-2"><BrandLogo /></a>
-        <a href="/" className="text-[13px] text-[#CCCCCC] hover:text-white py-3">Close</a>
+        <a href="/" className="text-[13px] text-[var(--ink-2)] hover:text-[var(--ink)] py-3">Close</a>
       </header>
       <main className="mx-auto w-full max-w-2xl px-5 pt-10 pb-20 sm:pt-16">
         <GetStartedFlow services={services.items.map((s) => s.title)} thanksTitle={contact.thanksTitle} thanksText={contact.thanksText} />

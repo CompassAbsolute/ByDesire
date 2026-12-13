@@ -217,8 +217,8 @@ export const DEFAULTS = {
     tagline: 'Premium interior design and property care in Barbados.',
     privacy: 'Privacy: details you send through the consultation form are used only to reply to your enquiry. This site sets no tracking cookies.',
     copyright: '© Barbados Luxury Living • Desire Collective Barbados',
-    image: '/assets/footer-coast.jpg',
-    imageMobile: '/assets/footer-coast-m.jpg',
+    image: '/assets/footer-stairs.jpg',
+    imageMobile: '/assets/footer-stairs-m.jpg',
   },
 };
 

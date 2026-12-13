@@ -30,8 +30,8 @@ module.exports = {
         },
       },
       fontFamily: {
-        serif: ['var(--font-serif)', 'Playfair Display', 'Cormorant Garamond', 'Georgia', 'serif'],
-        sans: ['var(--font-sans)', 'Inter', '-apple-system', 'sans-serif'],
+        serif: ['var(--font-serif)', 'sans-serif'],
+        sans: ['var(--font-sans)', '-apple-system', 'sans-serif'],
       },
       borderRadius: {
         DEFAULT: '2px',

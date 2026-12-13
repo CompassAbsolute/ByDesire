@@ -38,16 +38,16 @@ export const metadata = {
 
 export default function NotFound() {
   return (
-    <div className="min-h-screen bg-[#131312] text-[#9E9D99] flex flex-col justify-between selection:bg-[#D8B776]/30">
+    <div className="min-h-screen bg-[var(--page)] text-[var(--muted)] flex flex-col justify-between selection:bg-[#D8B776]/30">
       {/* Top Header Bar */}
-      <header className="border-b border-[#242421] bg-[#131312]">
+      <header className="border-b border-[var(--line)] bg-[var(--page)]">
         <div className="site-container h-16 flex items-center justify-between">
           <Link href="/" aria-label="Desire Collective Barbados home">
             <BrandLogo />
           </Link>
           <Link
             href="/"
-            className="text-[12px] text-[#A0A09C] hover:text-[#D8B776] tracking-[0.05em] uppercase transition-colors"
+            className="text-[12px] text-[var(--muted)] hover:text-[var(--accent-ink)] tracking-[0.05em] uppercase transition-colors"
           >
             &larr; Back to Home
           </Link>
@@ -59,19 +59,19 @@ export default function NotFound() {
         <div className="max-w-xl w-full text-center">
           <pre
             aria-hidden="true"
-            className="inline-block text-left font-mono text-[9px] sm:text-[11px] leading-[1.15] text-[#D8B776]/70 mb-8 select-none"
+            className="inline-block text-left font-mono text-[9px] sm:text-[11px] leading-[1.15] text-[var(--accent-ink)] mb-8 select-none"
           >
             {DOOR}
           </pre>
-          <p className="text-[11px] uppercase tracking-[0.25em] text-[#D8B776] font-medium mb-4">
+          <p className="text-[11px] uppercase tracking-[0.25em] text-[var(--accent-ink)] font-medium mb-4">
             404 ERROR &bull; PAGE NOT LOCATED
           </p>
 
-          <h1 className="font-editorial text-[38px] sm:text-[46px] text-[#F5F5F3] leading-[1.12] mb-5">
+          <h1 className="font-editorial text-[38px] sm:text-[46px] text-[var(--ink)] leading-[1.12] mb-5">
             The space you are seeking does not exist.
           </h1>
 
-          <p className="text-[#9E9D99] text-[14px] sm:text-[15px] leading-relaxed max-w-md mx-auto mb-8">
+          <p className="text-[var(--muted)] text-[14px] sm:text-[15px] leading-relaxed max-w-md mx-auto mb-8">
             The page you requested may have been relocated, or the URL might be mistyped. Let us guide you back to our curated interior design and property care services.
           </p>
 
@@ -86,21 +86,21 @@ export default function NotFound() {
           </div>
 
           {/* Helpful Navigation Links Box */}
-          <div className="bg-[#1C1C1A] border border-[#282825] rounded-[2px] p-6 text-left">
-            <p className="text-[11px] uppercase tracking-[0.18em] text-[#D8B776] font-medium mb-3">
+          <div className="bg-[var(--card)] border border-[var(--line)] rounded-[2px] p-6 text-left">
+            <p className="text-[11px] uppercase tracking-[0.18em] text-[var(--accent-ink)] font-medium mb-3">
               Explore Our Studio
             </p>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-[12px]">
-              <Link href="/#services" className="text-[#A0A09C] hover:text-[#F5F5F3] transition-colors">
+              <Link href="/#services" className="text-[var(--muted)] hover:text-[var(--ink)] transition-colors">
                 &rarr; Services
               </Link>
-              <Link href="/#portfolio" className="text-[#A0A09C] hover:text-[#F5F5F3] transition-colors">
+              <Link href="/#portfolio" className="text-[var(--muted)] hover:text-[var(--ink)] transition-colors">
                 &rarr; Portfolio
               </Link>
-              <Link href="/#about" className="text-[#A0A09C] hover:text-[#F5F5F3] transition-colors">
+              <Link href="/#about" className="text-[var(--muted)] hover:text-[var(--ink)] transition-colors">
                 &rarr; The Approach
               </Link>
-              <Link href="/#reviews" className="text-[#A0A09C] hover:text-[#F5F5F3] transition-colors">
+              <Link href="/#reviews" className="text-[var(--muted)] hover:text-[var(--ink)] transition-colors">
                 &rarr; Reviews
               </Link>
             </div>
@@ -109,7 +109,7 @@ export default function NotFound() {
       </main>
 
       {/* Subtle Footer */}
-      <footer className="border-t border-[#242421] py-6 text-center text-[11px] text-[#777775]">
+      <footer className="border-t border-[var(--line)] py-6 text-center text-[11px] text-[var(--muted)]">
         <p>&copy; {new Date().getFullYear()} Barbados Luxury Living &bull; Desire Collective Barbados</p>
       </footer>
     </div>

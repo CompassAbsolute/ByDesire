@@ -1,5 +1,5 @@
 // The emails themselves: pure functions that return { subject, html, text }. Sending is in mailer.js.
-// Email apps need tables, inline styles and system fonts; Georgia stands in for the site's Playfair Display.
+// Email apps need tables, inline styles and system fonts; Georgia stands in for the site's headline font.
 
 const SERIF = "Georgia,'Times New Roman',serif";
 const SANS = "Inter,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif";
