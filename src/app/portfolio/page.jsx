@@ -5,6 +5,7 @@ import { getContent } from '@/lib/siteContent';
 
 export const metadata = {
   title: 'Portfolio | Desire Collective Barbados',
+  description: 'Interior design and styling projects by Desire Collective across Barbados: villas, homes and vacation rentals.',
   alternates: { canonical: '/portfolio' },
 };
 

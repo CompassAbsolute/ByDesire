@@ -31,6 +31,7 @@ export const metadata = {
     description: 'Luxury interior design and attentive property care in Barbados.',
     images: [{ url: '/assets/space-after.jpg', width: 2560, height: 1440, alt: 'A finished double-height hall with coral stone, a floating timber stair and amber pendants' }],
   },
+  twitter: { card: 'summary_large_image' },
 };
 
 export const viewport = {
